@@ -1,11 +1,13 @@
+"use client";
+
 import { useState } from "react";
-import { DashboardHeader, CourseSidebar } from "../components/Layout";
-import VideoPlayer from "../components/VideoPlayer";
-import ContentTabs from "../components/ContentTabs";
-import { currentLesson } from "../data/mockData";
+import { DashboardHeader, CourseSidebar } from "@/components/Layout";
+import VideoPlayer from "@/components/VideoPlayer";
+import ContentTabs from "@/components/ContentTabs";
+import { currentLesson } from "@/data/mockData";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function DashboardPage({ darkMode, setDarkMode, onNavigate }) {
+export default function DashboardPage() {
   const [activeLesson, setActiveLesson] = useState(202);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -14,9 +16,6 @@ export default function DashboardPage({ darkMode, setDarkMode, onNavigate }) {
       <DashboardHeader
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        onNavigate={onNavigate}
       />
 
       <div className="flex flex-1 overflow-hidden relative">
@@ -28,7 +27,6 @@ export default function DashboardPage({ darkMode, setDarkMode, onNavigate }) {
           activeLesson={activeLesson}
           setActiveLesson={(id) => { setActiveLesson(id); setSidebarOpen(false); }}
           sidebarOpen={sidebarOpen}
-          onNavigate={onNavigate}
         />
 
         <main className="flex-1 overflow-y-auto bg-surface dark:bg-gray-950">

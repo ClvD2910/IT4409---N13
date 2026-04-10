@@ -1,8 +1,12 @@
-import { useState, useEffect, useCallback } from "react";
-import { ArrowLeft, ArrowRight, Clock, CheckCircle, XCircle, AlertCircle, PlayCircle } from "lucide-react";
-import { quizData } from "../data/mockData";
+"use client";
 
-export default function QuizPage({ onNavigate }) {
+import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Clock, CheckCircle, XCircle, AlertCircle, PlayCircle } from "lucide-react";
+import { quizData } from "@/data/mockData";
+
+export default function QuizPage() {
+  const router = useRouter();
   const [currentQ, setCurrentQ] = useState(0);
   const [selected, setSelected] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -97,7 +101,7 @@ export default function QuizPage({ onNavigate }) {
               Làm lại
             </button>
             <button
-              onClick={() => onNavigate("dashboard")}
+              onClick={() => router.push("/dashboard")}
               className="flex-1 px-5 py-3 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark transition-colors"
             >
               Tiếp tục học
@@ -115,7 +119,7 @@ export default function QuizPage({ onNavigate }) {
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-30">
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
           <button
-            onClick={() => onNavigate("dashboard")}
+            onClick={() => router.push("/dashboard")}
             className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
           >
             <ArrowLeft size={18} /> Quay lại

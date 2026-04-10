@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useRef } from "react";
 import {
   Play, Pause, Volume2, VolumeX, Maximize, SkipForward, SkipBack, Settings,

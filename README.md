@@ -1,6 +1,6 @@
 # EduSpace - Nền tảng E-Learning
 
-Nền tảng học trực tuyến hiện đại được xây dựng bằng React, Tailwind CSS v4, và Lucide Icons. Hỗ trợ học qua video, quiz, thảo luận và video call trực tiếp.
+Nền tảng học trực tuyến hiện đại được xây dựng bằng Next.js, React, Tailwind CSS v4, và Lucide Icons. Hỗ trợ học qua video, quiz, thảo luận và video call trực tiếp.
 
 ## Tính năng
 
@@ -13,11 +13,11 @@ Nền tảng học trực tuyến hiện đại được xây dựng bằng Reac
 
 ## Công nghệ sử dụng
 
-- **Framework**: React 19.2.4
-- **Build tool**: Vite 8.0.4
-- **Styling**: Tailwind CSS v4.2.2
-- **Icons**: Lucide React 1.8.0
-- **Linting**: ESLint 9.39.4
+- **Framework**: Next.js 15 (App Router)
+- **UI Library**: React 19
+- **Styling**: Tailwind CSS v4
+- **Icons**: Lucide React
+- **Linting**: ESLint + eslint-config-next
 
 ## Hướng dẫn cài đặt
 
@@ -35,11 +35,11 @@ npm install
 ```
 
 Lệnh này sẽ cài đặt tất cả các packages cần thiết được liệt kê trong `package.json`:
+- Next.js
 - React & React DOM
-- Vite
-- Tailwind CSS v4 với Vite plugin
+- Tailwind CSS v4 với PostCSS plugin
 - Lucide React (icons)
-- ESLint và các plugins
+- ESLint
 
 ### Bước 3: Chạy development server
 
@@ -47,13 +47,13 @@ Lệnh này sẽ cài đặt tất cả các packages cần thiết được li�
 npm run dev
 ```
 
-Server sẽ khởi động tại: **http://localhost:5173/**
+Server sẽ khởi động tại: **http://localhost:3000/**
 
 ## Scripts có sẵn
 
 - `npm run dev` - Chạy development server với hot reload
-- `npm run build` - Build project cho production (output trong thư mục `dist/`)
-- `npm run preview` - Preview bản build production
+- `npm run build` - Build project cho production
+- `npm start` - Chạy production server
 - `npm run lint` - Chạy ESLint để kiểm tra code
 
 ## Cấu trúc thư mục
@@ -62,23 +62,33 @@ Server sẽ khởi động tại: **http://localhost:5173/**
 elearning-platform/
 ├── public/              # Static assets
 ├── src/
+│   ├── app/             # Next.js App Router
+│   │   ├── layout.jsx   # Root layout
+│   │   ├── globals.css  # Tailwind config & global styles
+│   │   ├── page.jsx     # Trang chủ
+│   │   ├── dashboard/
+│   │   │   └── page.jsx # Lớp học
+│   │   ├── quiz/
+│   │   │   └── page.jsx # Bài kiểm tra
+│   │   └── live/
+│   │       └── page.jsx # Video call
 │   ├── components/      # Shared components
 │   │   ├── Layout.jsx
 │   │   ├── VideoPlayer.jsx
-│   │   └── ContentTabs.jsx
-│   ├── pages/           # Page components
+│   │   ├── ContentTabs.jsx
+│   │   └── ThemeProvider.jsx
+│   ├── views/           # Page view components
 │   │   ├── HomePage.jsx
 │   │   ├── DashboardPage.jsx
 │   │   ├── QuizPage.jsx
 │   │   └── LiveCallPage.jsx
-│   ├── data/
-│   │   └── mockData.js  # Mock data
-│   ├── App.jsx          # Main router
-│   ├── main.jsx         # Entry point
-│   └── index.css        # Tailwind config & global styles
+│   └── data/
+│       └── mockData.js  # Mock data
 ├── .gitignore
+├── jsconfig.json        # Path aliases (@/)
+├── next.config.mjs      # Next.js configuration
+├── postcss.config.mjs   # PostCSS configuration
 ├── package.json
-├── vite.config.js       # Vite configuration
 └── README.md
 ```
 

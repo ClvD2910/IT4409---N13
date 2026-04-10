@@ -1,4 +1,8 @@
+"use client";
+
 import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
 import {
   PlayCircle,
   Menu,
@@ -15,10 +19,30 @@ import {
   FileText,
   Video,
 } from "lucide-react";
-import { courseData, currentUser } from "../data/mockData";
+import { courseData, currentUser } from "@/data/mockData";
+import { useTheme } from "@/components/ThemeProvider";
+
+const navRoutes = {
+  home: "/",
+  dashboard: "/dashboard",
+  quiz: "/quiz",
+  live: "/live",
+};
+
+const routeKeys = {
+  "/": "home",
+  "/dashboard": "dashboard",
+  "/quiz": "quiz",
+  "/live": "live",
+};
 
 // ─── Navbar (used on Landing page) ───
-export function Navbar({ darkMode, setDarkMode, onNavigate, currentPage }) {
+export function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { darkMode, setDarkMode } = useTheme();
+  const currentPage = routeKeys[pathname] || "home";
+  const onNavigate = (key) => router.push(navRoutes[key] || "/");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -110,7 +134,10 @@ export function Navbar({ darkMode, setDarkMode, onNavigate, currentPage }) {
 }
 
 // ─── Dashboard Header (inside classroom) ───
-export function DashboardHeader({ sidebarOpen, setSidebarOpen, darkMode, setDarkMode, onNavigate }) {
+export function DashboardHeader({ sidebarOpen, setSidebarOpen }) {
+  const router = useRouter();
+  const { darkMode, setDarkMode } = useTheme();
+  const onNavigate = (key) => router.push(navRoutes[key] || "/");
   return (
     <header className="h-14 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center px-4 gap-3 shrink-0 z-30">
       <button
@@ -174,7 +201,9 @@ const lessonColors = {
   live: "text-rose-500",
 };
 
-export function CourseSidebar({ activeLesson, setActiveLesson, sidebarOpen, onNavigate }) {
+export function CourseSidebar({ activeLesson, setActiveLesson, sidebarOpen }) {
+  const router = useRouter();
+  const onNavigate = (key) => router.push(navRoutes[key] || "/");
   const [expanded, setExpanded] = useState([1, 2]);
 
   const toggle = (id) =>

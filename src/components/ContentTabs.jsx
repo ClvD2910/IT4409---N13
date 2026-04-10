@@ -1,9 +1,11 @@
+"use client";
+
 import { useState } from "react";
 import {
   MessageSquare, BookOpen, StickyNote, ThumbsUp, Send, Clock, Plus, Trash2,
   ChevronDown, ChevronUp, Download, Link2,
 } from "lucide-react";
-import { currentLesson, discussionData, notesData } from "../data/mockData";
+import { currentLesson, discussionData, notesData } from "@/data/mockData";
 
 // ── Overview ──
 function OverviewTab() {

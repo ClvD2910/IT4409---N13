@@ -1,11 +1,15 @@
+"use client";
+
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Mic, MicOff, Video, VideoOff, Monitor, PhoneOff, Hand, MessageSquare,
   Users, MoreHorizontal, Send, X, ChevronRight, PlayCircle, Maximize2,
 } from "lucide-react";
-import { liveSessionData } from "../data/mockData";
+import { liveSessionData } from "@/data/mockData";
 
-export default function LiveCallPage({ onNavigate }) {
+export default function LiveCallPage() {
+  const router = useRouter();
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
   const [handRaised, setHandRaised] = useState(false);
@@ -24,7 +28,7 @@ export default function LiveCallPage({ onNavigate }) {
     <div className="h-screen flex flex-col bg-gray-950 text-white overflow-hidden">
       {/* Top bar */}
       <header className="h-14 bg-gray-900 border-b border-gray-800 flex items-center px-4 gap-3 shrink-0 z-10">
-        <button onClick={() => onNavigate("dashboard")} className="flex items-center gap-2 shrink-0">
+        <button onClick={() => router.push("/dashboard")} className="flex items-center gap-2 shrink-0">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <PlayCircle size={16} className="text-white" />
           </div>
@@ -228,7 +232,7 @@ export default function LiveCallPage({ onNavigate }) {
         </button>
         <div className="w-px h-8 bg-gray-700 mx-1" />
         <button
-          onClick={() => onNavigate("dashboard")}
+          onClick={() => router.push("/dashboard")}
           className="h-12 px-6 rounded-2xl bg-red-500 hover:bg-red-600 text-white flex items-center justify-center gap-2 text-sm font-semibold transition-colors"
         >
           <PhoneOff size={18} />

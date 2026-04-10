@@ -1,8 +1,11 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import {
   Search, ArrowRight, Star, Users, BookOpen, Award, PlayCircle, TrendingUp,
   Monitor, Briefcase, Palette, Megaphone, Globe, BarChart3, ChevronRight,
 } from "lucide-react";
-import { categories, featuredCourses } from "../data/mockData";
+import { categories, featuredCourses } from "@/data/mockData";
 
 const iconMap = { Monitor, Briefcase, Palette, Megaphone, Globe, BarChart3 };
 
@@ -13,7 +16,9 @@ const stats = [
   { icon: TrendingUp, value: "95%", label: "Hài lòng" },
 ];
 
-export default function HomePage({ onNavigate }) {
+export default function HomePage() {
+  const router = useRouter();
+  const onNavigate = (key) => router.push(key === "home" ? "/" : `/${key}`);
   return (
     <div className="min-h-screen">
       {/* ── Hero ── */}
